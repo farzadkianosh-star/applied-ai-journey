@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi import FastAPI, HTTPException
 from app.services.chat_service import generate_assistant_response
 from app.schemas.chat import ChatRequest, ChatResponse
-
+from app.logger import logger
 
 app = FastAPI(
     title="AI Personal Assistant",
@@ -13,6 +13,8 @@ app = FastAPI(
 
 @app.get("/")
 def root():
+    logger.info("Root endpoint called.")
+
     return {
         "message": "AI Personal Assistant API is running!",
         "status": "success"
@@ -20,8 +22,12 @@ def root():
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest):
+    logger.info("Received chat request.")
+
     try:
         assistant_message = generate_assistant_response(request.message)
+
+        logger.info("Assistant response generated successfully.")
 
         return {
             "user_message": request.message,
@@ -30,6 +36,8 @@ def chat(request: ChatRequest):
         }
 
     except RuntimeError as error:
+        logger.error("Assistant service failed: %s", error)
+
         raise HTTPException(
             status_code=503,
             detail=str(error)
