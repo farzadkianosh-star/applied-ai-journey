@@ -1,9 +1,5 @@
 import httpx
-
-
-OLLAMA_API_URL = "http://localhost:11434/api/chat"
-MODEL_NAME = "qwen3-local"
-
+from app.config import OLLAMA_API_URL, MODEL_NAME
 
 def generate_assistant_response(message: str) -> str:
     payload = {
