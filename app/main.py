@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException
 from app.services.chat_service import generate_assistant_response
 from app.schemas.chat import ChatRequest, ChatResponse
 from app.logger import logger
+from app.exceptions import AIServiceError
 
 app = FastAPI(
     title="AI Personal Assistant",
@@ -35,7 +36,7 @@ def chat(request: ChatRequest):
             "status": "success"
         }
 
-    except RuntimeError as error:
+    except AIServiceError as error:
         logger.error("Assistant service failed: %s", error)
 
         raise HTTPException(

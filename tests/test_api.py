@@ -1,6 +1,6 @@
 from fastapi.testclient import TestClient
 from unittest.mock import patch
-
+from app.exceptions import AIConnectionError
 from app.main import app
 
 
@@ -36,7 +36,9 @@ def test_chat_endpoint_validation_error():
 def test_chat_endpoint_service_error():
     with patch(
         "app.main.generate_assistant_response",
-        side_effect=RuntimeError("Could not connect to the AI model.")
+        side_effect=AIConnectionError(
+    "Could not connect to the AI model."
+)
     ):
         response = client.post(
             "/chat",
